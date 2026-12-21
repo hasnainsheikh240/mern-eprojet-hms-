@@ -1,0 +1,12 @@
+const router = require("express").Router();
+const { checkAvailability, createBooking, getBookings, getBookingById, cancelBooking, checkInBooking, checkOutBooking } = require("../controllers/bookingController");
+const { protect, authorize } = require("../middleware/authMiddleware");
+router.use(protect);
+router.get("/availability", authorize("admin", "manager", "receptionist"), checkAvailability);
+router.post("/", authorize("admin", "manager", "receptionist"), createBooking);
+router.get("/", authorize("admin", "manager", "receptionist"), getBookings);
+router.get("/:id", authorize("admin", "manager", "receptionist"), getBookingById);
+router.patch("/:id/cancel", authorize("admin", "manager", "receptionist"), cancelBooking);
+router.patch("/:id/checkin", authorize("admin", "manager", "receptionist"), checkInBooking);
+router.patch("/:id/checkout", authorize("admin", "manager", "receptionist"), checkOutBooking);
+module.exports = router;

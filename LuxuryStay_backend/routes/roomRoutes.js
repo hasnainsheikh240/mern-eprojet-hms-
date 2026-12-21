@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const { addRoom, getRooms, getRoomById, updateRoom, deleteRoom } = require("../controllers/roomController");
+const { protect, authorize } = require("../middleware/authMiddleware");
+router.use(protect);
+router.get("/", getRooms);
+router.get("/:id", getRoomById);
+router.post("/", authorize("admin", "manager"), addRoom);
+router.put("/:id", authorize("admin", "manager"), updateRoom);
+router.delete("/:id", authorize("admin"), deleteRoom);
+module.exports = router;

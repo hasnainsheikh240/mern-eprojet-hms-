@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const { addStaff, getStaff, getStaffById, updateStaff, deactivateStaff } = require("../controllers/staffController");
+const { protect, authorize } = require("../middleware/authMiddleware");
+router.use(protect, authorize("admin", "manager"));
+router.post("/", addStaff);
+router.get("/", getStaff);
+router.get("/:id", getStaffById);
+router.put("/:id", updateStaff);
+router.patch("/:id/deactivate", deactivateStaff);
+module.exports = router;

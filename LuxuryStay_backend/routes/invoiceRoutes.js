@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const { createInvoice, getInvoices, getInvoiceById, recordPayment, getBookingInvoices } = require("../controllers/invoiceController");
+const { protect, authorize } = require("../middleware/authMiddleware");
+router.use(protect, authorize("admin", "manager", "receptionist"));
+router.post("/", createInvoice);
+router.get("/", getInvoices);
+router.get("/booking/:bookingId", getBookingInvoices);
+router.get("/:id", getInvoiceById);
+router.patch("/:id/payment", recordPayment);
+module.exports = router;
